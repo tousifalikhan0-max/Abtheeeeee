@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>🎂 Birthday Surprise | Abdul Kader Abtahee | YouTube Video</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Inter', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #FF6B6B 0%, #FFE66D 25%, #4ECDC4 50%, #FF9F4A 75%, #FF6B6B 100%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .balloon-container {
+            position: fixed;
+            bottom: -120px;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 15;
+            overflow: hidden;
+        }
+
+        .balloon {
+            position: absolute;
+            width: 70px;
+            height: 90px;
+            border-radius: 50% 50% 50% 50%;
+            animation: floatBalloon linear infinite;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+        }
+        .balloon::after {
+            content: "🎈";
+            position: absolute;
+            bottom: -28px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 26px;
+        }
+        @keyframes floatBalloon {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-120vh) translateX(40px) rotate(15deg);
+                opacity: 0;
+            }
+        }
+
+        .app {
+            position: relative;
+            z-index: 20;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .screen {
+            width: 100%;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(16px);
+            border-radius: 56px;
+            box-shadow: 0 30px 50px rgba(0,0,0,0.25);
+            padding: 2.2rem 1.8rem;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .center-text {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFD166, #EF476F, #118AB2, #06D6A0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 2rem;
+        }
+
+        .btn-surprise {
+            background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+            border: none;
+            padding: 1rem 2.2rem;
+            font-size: 1.4rem;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+            transition: transform 0.2s;
+        }
+        .btn-surprise:active { transform: scale(0.96); }
+
+        .gift-box {
+            background: radial-gradient(circle at 35% 25%, #FF9A5A, #FF4D4D);
+            width: 220px;
+            height: 220px;
+            margin: 20px auto;
+            border-radius: 32px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 30px 35px rgba(0,0,0,0.3);
+            border: 3px solid rgba(255, 245, 180, 0.9);
+            transition: transform 0.2s;
+        }
+        .gift-box:active { transform: scale(0.96); }
+        .gift-icon { font-size: 75px; }
+        .gift-text { 
+            font-weight: 700; 
+            color: white; 
+            margin-top: 14px; 
+            font-size: 1rem; 
+            background: linear-gradient(135deg, #2d2d2d, #1a1a1a);
+            padding: 8px 18px; 
+            border-radius: 40px; 
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .mystery-box {
+            background: linear-gradient(145deg, #1e2a3a, #0f1722);
+            width: 250px;
+            height: 250px;
+            margin: 20px auto;
+            border-radius: 36px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 25px 40px rgba(0,0,0,0.5);
+            border: 2px solid rgba(255, 215, 0, 0.6);
+            transition: transform 0.2s;
+        }
+        .mystery-box:active { transform: scale(0.96); }
+        .mystery-icon { font-size: 72px; }
+        .mystery-text { 
+            font-size: 0.9rem; 
+            font-weight: 600; 
+            color: #FFE484; 
+            margin-top: 12px; 
+            background: #00000099; 
+            padding: 6px 16px; 
+            border-radius: 32px; 
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .wish-text {
+            font-size: 1.45rem;
+            line-height: 1.65;
+            font-weight: 600;
+            background: linear-gradient(135deg, rgba(0,0,0,0.4), rgba(0,0,0,0.25));
+            backdrop-filter: blur(12px);
+            padding: 1.5rem;
+            border-radius: 48px;
+            margin: 20px 0;
+            color: #FFF9E6;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,215,0,0.3);
+        }
+
+        .friend-photo-section {
+            margin: 25px 0 15px;
+        }
+        .friend-photo-section img {
+            max-width: 100%;
+            border-radius: 28px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            border: 3px solid rgba(255,215,0,0.5);
+        }
+
+        /* Video Reveal Animation */
+        .video-reveal-container {
+            position: relative;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+        .video-slide-up {
+            animation: slideUpFromBottom 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+            transform: translateY(100%);
+            opacity: 0;
+        }
+        @keyframes slideUpFromBottom {
+            0% {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .video-wrapper {
+            margin: 15px 0;
+            background: #000;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 25px 35px rgba(0,0,0,0.4);
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 32px;
+            border: none;
+        }
+
+        .closing-message {
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(12px);
+            border-radius: 100px;
+            padding: 12px 24px;
+            color: #FFEAA7;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin: 20px 0 12px;
+            display: inline-block;
+        }
+
+        .signature {
+            margin-top: 25px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #2d2d2d;
+            background: rgba(255, 245, 200, 0.85);
+            padding: 10px 22px;
+            border-radius: 50px;
+            display: inline-block;
+        }
+
+        .hidden { display: none; }
+        .fade-in { animation: fadeIn 0.6s ease forwards; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes unboxPulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.08); opacity: 0.9; box-shadow: 0 0 30px gold; }
+            100% { transform: scale(0.95); opacity: 0; }
+        }
+
+        .unbox-animation {
+            animation: unboxPulse 0.4s ease forwards;
+        }
+
+        @media (max-width: 600px) {
+            .center-text { font-size: 2.2rem; }
+            .gift-box, .mystery-box { width: 180px; height: 180px; }
+            .gift-icon, .mystery-icon { font-size: 55px; }
+            .gift-text { font-size: 0.85rem; white-space: nowrap; padding: 6px 12px; }
+            .mystery-text { font-size: 0.75rem; white-space: nowrap; padding: 4px 12px; }
+            .wish-text { font-size: 1.1rem; padding: 1rem; }
+            .glass-card { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+<div class="balloon-container" id="balloonContainer"></div>
+
+<div class="app">
+    <div id="openingScreen" class="screen">
+        <div class="glass-card">
+            <div class="center-text">✨ Brother, This Blessed Moment Is For You ✨</div>
+            <button class="btn-surprise" id="openSurpriseBtn">🌟 Unveil The Blessing 🌟</button>
+        </div>
+    </div>
+
+    <div id="mainScreen" class="screen hidden">
+        <div class="glass-card">
+            <div id="firstGiftBox" class="gift-box">
+                <div class="gift-icon">🎁✨</div>
+                <div class="gift-text">🔓 UNLOCK PREMIUM GIFT</div>
+            </div>
+
+            <div id="wishPhotoArea" class="hidden fade-in">
+                <div class="wish-text">
+                    🤲 *Divine Blessings On Your Journey* 🤲<br><br>
+                    May Allah shower His infinite mercy upon you.<br>
+                    May your days be adorned with barakah, joy, and celestial light.<br>
+                    This sacred year brings you closer to Jannah, success, and eternal happiness.<br>
+                    ✨ *Ameen, Ya Rabbul Alameen* ✨
+                </div>
+                <div class="friend-photo-section">
+                    <div class="separator" style="clear: both;">
+                        <a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh34tladelqXWgv9tU5JOKU7FKKOC2RlErJhmsgAvj7sVj6CDRByBI__tmPpWe2fHShWvLaCS6_g6RmWz5DEOGj5JWYQbbgh0gng1RhtTo_2may_YS1_7_cmITaGo180mdScP9F8VOlXUOxr_h-RuJJhmzLoX163QW1KshMET_eMsImdqCHvGfuiuCR2qv_/s2320/1000038489.jpg" style="display: block; padding: 1em 0; text-align: center; ">
+                            <img alt="Abdul Kader Abtahee" border="0" height="320" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh34tladelqXWgv9tU5JOKU7FKKOC2RlErJhmsgAvj7sVj6CDRByBI__tmPpWe2fHShWvLaCS6_g6RmWz5DEOGj5JWYQbbgh0gng1RhtTo_2may_YS1_7_cmITaGo180mdScP9F8VOlXUOxr_h-RuJJhmzLoX163QW1KshMET_eMsImdqCHvGfuiuCR2qv_/s320/1000038489.jpg"/>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div id="secondBoxContainer" class="hidden"></div>
+            <div id="videoRevealArea"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        const openingScreen = document.getElementById('openingScreen');
+        const mainScreen = document.getElementById('mainScreen');
+        const firstGiftBox = document.getElementById('firstGiftBox');
+        const wishPhotoArea = document.getElementById('wishPhotoArea');
+        const secondBoxContainer = document.getElementById('secondBoxContainer');
+        const videoRevealArea = document.getElementById('videoRevealArea');
+
+        let step = 0;
+
+        // Confetti Canvas
+        const canvas = document.getElementById('confetti-canvas');
+        let ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+        let animationId = null;
+
+        function resizeCanvas() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+        }
+
+        function randomRange(min, max) { return Math.random() * (max - min) + min; }
+
+        class ConfettiParticle {
+            constructor() {
+                this.x = randomRange(0, width);
+                this.y = randomRange(-height * 0.2, 0);
+                this.size = randomRange(5, 12);
+                this.speedY = randomRange(3, 8);
+                this.speedX = randomRange(-2, 2);
+                this.color = `hsl(${randomRange(0, 360)}, 85%, 60%)`;
+                this.rotation = randomRange(0, 360);
+                this.rotateSpeed = randomRange(-5, 5);
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.rotation += this.rotateSpeed;
+                return this.y <= height + 60;
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation * Math.PI / 180);
+                ctx.fillStyle = this.color;
+                ctx.fillRect(-this.size/2, -this.size/2, this.size, this.size * 0.7);
+                ctx.restore();
+            }
+        }
+
+        function startConfetti(duration = 2500) {
+            if (animationId) cancelAnimationFrame(animationId);
+            particles = [];
+            for (let i = 0; i < 180; i++) particles.push(new ConfettiParticle());
+            let startTime = performance.now();
+            function animateConfetti(now) {
+                ctx.clearRect(0, 0, width, height);
+                let stillAlive = false;
+                for (let i = 0; i < particles.length; i++) {
+                    if (particles[i].update()) {
+                        particles[i].draw();
+                        stillAlive = true;
+                    }
+                }
+                if (stillAlive && (performance.now() - startTime) < duration) {
+                    animationId = requestAnimationFrame(animateConfetti);
+                } else {
+                    ctx.clearRect(0, 0, width, height);
+                    cancelAnimationFrame(animationId);
+                    animationId = null;
+                }
+            }
+            resizeCanvas();
+            animationId = requestAnimationFrame(animateConfetti);
+        }
+
+        window.addEventListener('resize', () => { if (animationId) resizeCanvas(); });
+
+        let balloonInterval;
+        function startBalloons() {
+            if (balloonInterval) clearInterval(balloonInterval);
+            const container = document.getElementById('balloonContainer');
+            container.innerHTML = '';
+            function createBalloon() {
+                const balloon = document.createElement('div');
+                balloon.classList.add('balloon');
+                const colors = ['#FF5E7E', '#FFB347', '#5D9BEC', '#A166FF', '#3BCEAC', '#F4D03F'];
+                const randColor = colors[Math.floor(Math.random() * colors.length)];
+                balloon.style.background = `radial-gradient(circle at 30% 25%, ${randColor}, ${randColor}dd)`;
+                const size = 65 + Math.random() * 40;
+                balloon.style.width = `${size}px`;
+                balloon.style.height = `${size * 1.2}px`;
+                balloon.style.left = Math.random() * 90 + '%';
+                balloon.style.animationDuration = 6 + Math.random() * 5 + 's';
+                container.appendChild(balloon);
+                setTimeout(() => { if(balloon) balloon.remove(); }, 12000);
+            }
+            for(let i = 0; i < 10; i++) setTimeout(() => createBalloon(), i * 300);
+            balloonInterval = setInterval(createBalloon, 1800);
+        }
+
+        function stopBalloons() {
+            if(balloonInterval) clearInterval(balloonInterval);
+        }
+
+        // YouTube Video Reveal - Using your Shorts link converted to embed
+        function revealVideoWithSlideUp() {
+            videoRevealArea.innerHTML = '';
+            
+            // Converting YouTube Shorts URL to regular embed URL
+            // Your video ID: YwxTd8VFI4k
+            const videoId = "YwxTd8VFI4k";
+            const embedUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&loop=1&playlist=${videoId}`;
+            
+            const revealContainer = document.createElement('div');
+            revealContainer.className = 'video-reveal-container';
+            revealContainer.innerHTML = `
+                <div class="video-slide-up video-wrapper">
+                    <iframe 
+                        src="${embedUrl}"
+                        title="Birthday Special Video"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            `;
+            videoRevealArea.appendChild(revealContainer);
+            
+            const finalDiv = document.createElement('div');
+            finalDiv.classList.add('fade-in');
+            finalDiv.style.marginTop = '20px';
+            finalDiv.innerHTML = `
+                <div class="closing-message">😍 Something special is coming your way 😍</div>
+                <div class="signature">🎮 From your bro Tousif Ali Khan and Artificial intelligence 🎮</div>
+            `;
+            videoRevealArea.appendChild(finalDiv);
+            step = 3;
+        }
+
+        function createSecondMysteryBox() {
+            secondBoxContainer.innerHTML = '';
+            const mysteryDiv = document.createElement('div');
+            mysteryDiv.className = 'mystery-box';
+            mysteryDiv.innerHTML = `
+                <div class="mystery-icon">🔐🎁✨</div>
+                <div class="mystery-text">✨ WATCH SURPRISE VIDEO ✨</div>
+            `;
+            mysteryDiv.addEventListener('click', function() {
+                if(step === 2) {
+                    mysteryDiv.classList.add('unbox-animation');
+                    startConfetti(1500);
+                    setTimeout(() => {
+                        mysteryDiv.style.display = 'none';
+                        revealVideoWithSlideUp();
+                    }, 300);
+                }
+            });
+            secondBoxContainer.appendChild(mysteryDiv);
+            secondBoxContainer.classList.remove('hidden');
+        }
+
+        firstGiftBox.addEventListener('click', () => {
+            if(step === 1) {
+                startConfetti(2000);
+                firstGiftBox.style.transform = 'scale(0.95)';
+                setTimeout(() => { firstGiftBox.style.transform = ''; }, 200);
+                wishPhotoArea.classList.remove('hidden');
+                createSecondMysteryBox();
+                step = 2;
+            }
+        });
+
+        document.getElementById('openSurpriseBtn').addEventListener('click', () => {
+            startConfetti(3000);
+            startBalloons();
+            openingScreen.classList.add('hidden');
+            mainScreen.classList.remove('hidden');
+            wishPhotoArea.classList.add('hidden');
+            secondBoxContainer.classList.add('hidden');
+            secondBoxContainer.innerHTML = '';
+            videoRevealArea.innerHTML = '';
+            firstGiftBox.style.display = 'flex';
+            step = 1;
+        });
+
+        window.addEventListener('load', () => {
+            resizeCanvas();
+            stopBalloons();
+            openingScreen.classList.remove('hidden');
+            mainScreen.classList.add('hidden');
+            step = 0;
+        });
+    })();
+</script>
+</body>
+</html>
